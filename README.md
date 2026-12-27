@@ -69,3 +69,5 @@ python -m venv .venv
 在项目根目录执行 `.\.venv\Scripts\python.exe -m pytest -q`，测试会使用独立临时数据库。核验材料包括[健康检查](evidence/01-health.json)、[鉴权测试](evidence/02-auth.txt)、[账号权限](evidence/04-roles.png)、[模型实测](evidence/03-model.json)和[浏览器与 SQLite 核验](evidence/02-browser-db.json)。
 
 演示实测中，打卡及撤销使库存从 90 毫升降至 85 毫升，再恢复到 90 毫升。附件预览期间药品保持 9 项，确认后增至 12 项。恢复原备份后回到 9 项，重新导出的 JSON 内容与原备份一致。云端模型仅做模拟接口测试。
+
+手机端核验见[断网刷新验证记录](evidence/05-offline.json)与[离线只读界面](evidence/05-offline.png)。
