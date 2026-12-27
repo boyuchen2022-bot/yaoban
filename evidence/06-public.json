@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-27T16:25:46.206002+08:00",
+  "access": "Chromium HTTPS · localhost.run",
+  "title": "家庭药箱 · 药伴",
+  "GET /api/health": {
+    "service": "yaoban",
+    "status": "ok",
+    "database": "ok"
+  },
+  "profiles": 3,
+  "cabinet_items": 5,
+  "browser_errors": []
+}

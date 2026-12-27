@@ -71,3 +71,7 @@ python -m venv .venv
 演示实测中，打卡及撤销使库存从 90 毫升降至 85 毫升，再恢复到 90 毫升。附件预览期间药品保持 9 项，确认后增至 12 项。恢复原备份后回到 9 项，重新导出的 JSON 内容与原备份一致。云端模型仅做模拟接口测试。
 
 手机端核验见[断网刷新验证记录](evidence/05-offline.json)与[离线只读界面](evidence/05-offline.png)。
+
+## 公网与交付
+
+[临时公网浏览器验证](evidence/06-public.json) · [公网截图](evidence/06-public.png) · [自动化测试结果](evidence/06-tests.txt)。入口由启动器写入 data/public_url.txt，运行时可能更新。外网仅用虚构记录演示。
