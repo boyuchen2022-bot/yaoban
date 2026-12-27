@@ -15,3 +15,7 @@ python -m venv .venv
 [服务检查](http://127.0.0.1:8146/api/health) · [接口文档](http://127.0.0.1:8146/docs)
 
 应用入口位于 `app/main.py`，FastAPI 提供 JSON 接口，Uvicorn 运行应用。测试使用独立的 SQLite 数据库。
+
+## 账号与数据库
+
+首次运行自动建表，数据默认保存在 data/yaoban.sqlite3。密码使用 Argon2 存储。普通成员只能管理自己的家庭记录，只读用户禁止写入。管理员在账号列表修改角色后，目标账号须重新登录。
