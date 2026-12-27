@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087f68">
+<meta name="description" content="按家庭成员整理药品、补剂、用药记录与库存提醒。">
+<title>药伴 · 家庭用药记录</title>
+<link rel="icon" href="/static/mark.svg">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="stylesheet" href="/static/app.css">
+<script defer src="/static/main.js"></script>
+<script defer src="/static/forms.js"></script>
+<script defer src="/static/chat.js"></script>
+<link rel="stylesheet" href="/static/chat.css"></head><body>
+<header><div class="frame">
+<button class="brand" data-page="today"><img src="/static/mark.svg" alt="">药伴</button>
+<nav id="nav" aria-label="主要页面"></nav>
+<div id="userbox"></div>
+</div></header>
+<main class="frame">
+<section id="toolbar"></section>
+<aside id="offline" hidden></aside>
+<section id="content" aria-live="polite"><div class="card empty">正在打开家庭药箱…</div></section>
+<footer>药伴仅用于个人记录和库存管理。用药请遵循医嘱或药品说明书。<span id="demo"></span></footer>
+</main>
+<dialog id="dialog"></dialog>
+<dialog id="chat"></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
+

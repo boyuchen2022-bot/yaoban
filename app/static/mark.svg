@@ -10,7 +10,7 @@
     </linearGradient>
   </defs>
   <rect width="96" height="96" rx="25" fill="url(#base)"/>
-  <path fill="url(#leaf)" d="M19 19c13-1 23 4 21 18l-12-10 9 13c-13 1-19-7-18-21Z"/>
+  <path fill="url(#leaf)" d="M18 17c13-1 23 4 21 18l-12-10 9 13c-13 1-19-7-18-21Z"/>
   <g transform="rotate(-45 49 50)">
     <path d="M47 34H33a16 16 0 0 0 0 32h14Z" fill="#a1f7cf"/>
     <path d="M51 34h14a16 16 0 0 1 0 32H51Z" fill="white"/>

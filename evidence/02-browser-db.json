@@ -1,0 +1,167 @@
+{
+  "started": "2026-12-27T16:23:03+08:00",
+  "fixture": "独立临时 SQLite 库，使用 python -m app.seed 的虚构样例，页面操作后用 sqlite3 命令行只读查询。",
+  "sqlite_version": "3.44.4 2025-02-19 00:18:53 f1e31fd9961ac82535a5d0702b127d84de8ca21d4df1c51c73e078ea0ad4afa8 (32-bit)",
+  "command": "sqlite3 -readonly -json browser.sqlite3",
+  "viewport": {
+    "width": 1366,
+    "height": 900
+  },
+  "page_errors": [],
+  "chromium": "136.0.7103.25",
+  "checkin": {
+    "date": "2026-12-27",
+    "time": "12:30",
+    "sql": "SELECT u.username AS account, f.name AS profile, m.id AS medicine_id,\n  p.name AS medicine, p.dose, p.unit, m.stock,\n  (SELECT COUNT(*) FROM checkins c WHERE c.medicine_id=m.id\n     AND c.date='2026-12-27' AND c.time='12:30') AS slot_records\nFROM users u JOIN profiles f ON f.user_id=u.id\nJOIN medicines m ON m.profile_id=f.id JOIN plans p ON p.medicine_id=m.id\nWHERE u.username='leaf' AND m.id=12\nORDER BY p.id DESC LIMIT 1;",
+    "before": {
+      "account": "leaf",
+      "profile": "本人",
+      "medicine_id": 12,
+      "medicine": "晴川口服液（虚构）",
+      "dose": 5.0,
+      "unit": "毫升",
+      "stock": 90.0,
+      "slot_records": 0
+    },
+    "confirmed": {
+      "account": "leaf",
+      "profile": "本人",
+      "medicine_id": 12,
+      "medicine": "晴川口服液（虚构）",
+      "dose": 5.0,
+      "unit": "毫升",
+      "stock": 85.0,
+      "slot_records": 1
+    },
+    "undone": {
+      "account": "leaf",
+      "profile": "本人",
+      "medicine_id": 12,
+      "medicine": "晴川口服液（虚构）",
+      "dose": 5.0,
+      "unit": "毫升",
+      "stock": 90.0,
+      "slot_records": 0
+    }
+  },
+  "filters": {
+    "low": 1,
+    "soon": 1,
+    "expired": 1
+  },
+  "stats": {
+    "week": {
+      "total": 30,
+      "taken": 25,
+      "missed": 5,
+      "rate": 83.3
+    },
+    "month": {
+      "total": 133,
+      "taken": 114,
+      "missed": 19,
+      "rate": 85.7
+    }
+  },
+  "chat_and_restore": {
+    "sql": "SELECT u.username AS account, COUNT(DISTINCT f.id) AS profiles,\n  COUNT(DISTINCT m.id) AS medicines, COUNT(c.plan_id) AS checkins\nFROM users u JOIN profiles f ON f.user_id=u.id\nJOIN medicines m ON m.profile_id=f.id LEFT JOIN checkins c ON c.medicine_id=m.id\nWHERE u.username='leaf' AND m.archived_on IS NULL GROUP BY u.username;",
+    "before": {
+      "account": "leaf",
+      "profiles": 3,
+      "medicines": 9,
+      "checkins": 242
+    },
+    "question": "哪些药库存不足？",
+    "response": {
+      "reply": "#10 晨禾片（虚构）  库存 8片 · 库存低",
+      "action": "query",
+      "provider": "ollama",
+      "model": "qwen2.5:1.5b"
+    },
+    "attachment": "药箱清单.txt",
+    "preview": {
+      "action": "preview",
+      "model": "本地规则",
+      "reply": "档案「本人」 · 新增 3 项预览\n晨光片 · 补剂 · 20片 · 有效期 2030-12-31 · 预警值 7 天 · 仅库存\n云朵胶囊 · 非处方药 · 12粒 · 有效期 2031-06-30 · 预警值 7 天 · 仅库存\n远山口服液 · 处方药 · 8支 · 有效期 2030-04-15 · 预警值 7 天 · 仅库存\n尚未修改，5 分钟内确认有效。"
+    },
+    "while_previewing": {
+      "account": "leaf",
+      "profiles": 3,
+      "medicines": 9,
+      "checkins": 242
+    },
+    "after_confirmation": {
+      "account": "leaf",
+      "profiles": 3,
+      "medicines": 12,
+      "checkins": 242
+    },
+    "after_restore": {
+      "account": "leaf",
+      "profiles": 3,
+      "medicines": 9,
+      "checkins": 242
+    },
+    "re_export_identical": true
+  },
+  "roles": {
+    "sql": "SELECT username, role FROM users WHERE username IN ('leaf','care','guest') ORDER BY id;",
+    "roles": [
+      {
+        "username": "leaf",
+        "role": "member"
+      },
+      {
+        "username": "care",
+        "role": "admin"
+      },
+      {
+        "username": "guest",
+        "role": "viewer"
+      }
+    ],
+    "guest_as_member": [
+      {
+        "username": "leaf",
+        "role": "member"
+      },
+      {
+        "username": "care",
+        "role": "admin"
+      },
+      {
+        "username": "guest",
+        "role": "member"
+      }
+    ],
+    "guest_as_viewer": [
+      {
+        "username": "leaf",
+        "role": "member"
+      },
+      {
+        "username": "care",
+        "role": "admin"
+      },
+      {
+        "username": "guest",
+        "role": "viewer"
+      }
+    ],
+    "viewer_checkin_disabled": true
+  },
+  "integrity_check": [
+    {
+      "integrity_check": "ok"
+    }
+  ],
+  "foreign_key_check": [],
+  "finished": "2026-12-27T16:23:23+08:00",
+  "screenshots": [
+    "02-cabinet.png",
+    "03-chat.png",
+    "04-roles.png",
+    "05-import.png",
+    "05-stats.png"
+  ]
+}
