@@ -1,21 +1,21 @@
 """Transactional SQLite connections and per-request authorization."""
 
+import hashlib
 import os
 import re
-import hashlib
 import secrets
 import sqlite3
 import time
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
 from dotenv import load_dotenv
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
@@ -118,7 +118,7 @@ def login(payload: Credentials):
     return issue({k: row[k] for k in ("id", "username", "role")})
 
 
-def current(auth: HTTPAuthorizationCredentials | None = Depends(bearer)):
+def current(auth: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]):
     if not auth:
         raise HTTPException(401, "请先登录")
     with connect() as db:
@@ -132,25 +132,25 @@ def current(auth: HTTPAuthorizationCredentials | None = Depends(bearer)):
     return dict(row)
 
 
-def writer(user=Depends(current)):
+def writer(user: Annotated[dict, Depends(current)]):
     if user["role"] == "viewer":
         raise HTTPException(403, "只读账号无法修改记录")
     return user
 
 
-def admin(user=Depends(current)):
+def admin(user: Annotated[dict, Depends(current)]):
     if user["role"] != "admin":
         raise HTTPException(403, "仅管理员可操作")
     return user
 
 
 @router.get("/auth/me")
-def me(user=Depends(current)):
+def me(user: Annotated[dict, Depends(current)]):
     return user
 
 
 @router.post("/auth/logout")
-def logout(auth: HTTPAuthorizationCredentials | None = Depends(bearer)):
+def logout(auth: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]):
     if auth:
         with connect(write=True) as db:
             db.execute(
@@ -160,11 +160,13 @@ def logout(auth: HTTPAuthorizationCredentials | None = Depends(bearer)):
 
 
 @router.get("/admin/users")
-def members(user=Depends(admin)):
+def members(user: Annotated[dict, Depends(admin)]):
     with connect() as db:
         return [
             dict(r)
-            for r in db.execute("SELECT id,username,role FROM users ORDER BY id")
+            for r in db.execute(
+                "SELECT id,username,role FROM users WHERE username <> '[样例]' ORDER BY id"
+            )
         ]
 
 
@@ -173,13 +175,14 @@ class Access(BaseModel):
 
 
 @router.patch("/admin/users/{uid}")
-def update_role(uid: int, payload: Access, user=Depends(admin)):
+def update_role(uid: int, payload: Access, user: Annotated[dict, Depends(admin)]):
     if uid == user["id"]:
         raise HTTPException(409, "不能更改自己的角色")
     with connect(write=True) as db:
         if (
             db.execute(
-                "UPDATE users SET role=? WHERE id=?", (payload.role, uid)
+                "UPDATE users SET role=? WHERE id=? AND username <> '[样例]'",
+                (payload.role, uid),
             ).rowcount
             != 1
         ):

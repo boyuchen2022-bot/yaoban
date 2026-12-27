@@ -1,0 +1,75 @@
+{
+  "measured_at": "2026-12-27T16:17:25+08:00",
+  "fixture": "独立临时 SQLite 库，medicine.seed 生成的虚构记录",
+  "models": {
+    "ollama": {
+      "model": "qwen2.5:1.5b",
+      "available": true
+    },
+    "cloud": {
+      "model": "",
+      "available": false
+    },
+    "rules": {
+      "model": "本地规则",
+      "available": true
+    }
+  },
+  "requests": [
+    {
+      "message": "今天有哪些还没打卡？",
+      "provider": "auto",
+      "status": 200,
+      "response": {
+        "reply": "2026-12-27 已登记的计划\n12:30  晴川口服液（虚构）  5毫升  未打卡\n18:30  暮云颗粒（虚构）  1袋  未打卡\n20:00  晨禾片（虚构）  1片  未打卡",
+        "action": "query",
+        "provider": "ollama",
+        "model": "qwen2.5:1.5b"
+      }
+    },
+    {
+      "message": "药箱里哪些快过期了？",
+      "provider": "ollama",
+      "status": 200,
+      "response": {
+        "reply": "#5 月舟滴剂（虚构）  2026-12-24 · 已过期\n#2 青柠胶囊（虚构）  2027-01-12 · 30天内到期",
+        "action": "query",
+        "provider": "ollama",
+        "model": "qwen2.5:1.5b"
+      }
+    },
+    {
+      "message": "盘点一下手上的存量",
+      "provider": "ollama",
+      "status": 200,
+      "response": {
+        "reply": "#1 晨禾片（虚构）  库存 8片 · 库存低\n#2 青柠胶囊（虚构）  库存 24粒\n#3 晴川口服液（虚构）  库存 90毫升\n#4 暮云颗粒（虚构）  库存 12袋\n#5 月舟滴剂（虚构）  库存 20滴",
+        "action": "query",
+        "provider": "ollama",
+        "model": "qwen2.5:1.5b"
+      }
+    },
+    {
+      "message": "查看晨禾片库存",
+      "provider": "rules",
+      "status": 200,
+      "response": {
+        "reply": "#1 晨禾片（虚构）  库存 8片 · 库存低",
+        "action": "query",
+        "provider": "rules",
+        "model": "本地规则"
+      }
+    },
+    {
+      "message": "帮我推荐用药方案",
+      "provider": "auto",
+      "status": 200,
+      "response": {
+        "reply": "我只能整理已登记的记录，无法判断用药、剂量或频次。请向医生或药师咨询。",
+        "action": "refused",
+        "provider": "rules",
+        "model": "本地规则"
+      }
+    }
+  ]
+}
